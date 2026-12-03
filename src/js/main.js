@@ -45,10 +45,10 @@ function AccordionBox( schema ) {
 
     /**
      * @property
-     * @private
+     * @public
      * @type {HTMLElement}
      */
-    this._contentElem = null;
+    this.contentElem = null;
 
     /**
      * @property
@@ -79,7 +79,7 @@ function AccordionBox( schema ) {
 
     this._ribbonElem    = this._parentElem.querySelector( 'accordion-ribbon' );
     this._wrapElem      = this._parentElem.querySelector( 'accordion-wrap' );
-    this._contentElem   = this._parentElem.querySelector( 'accordion-content' );
+    this.contentElem    = this._parentElem.querySelector( 'accordion-content' );
 
     this._ribbonElem.addEventListener( 'click', this._handleClickTitle );
 
@@ -107,13 +107,35 @@ AccordionBox.prototype.destroy = function () {
 
     this._parentElem.remove();
 
-    this._schema           = null;
-    this._parentElem       = null;
-    this._ribbonElem       = null;
-    this._wrapElem         = null;
-    this._contentElem      = null;
-    this._titleElem        = null;
-    this._handleClickTitle = null;
+    this._schema            = null;
+    this._parentElem        = null;
+    this._ribbonElem        = null;
+    this._wrapElem          = null;
+    this.contentElem        = null;
+    this._titleElem         = null;
+    this._handleClickTitle  = null;
+
+};
+
+/**
+ * @method
+ * @public
+ * @returns {void}
+ */
+AccordionBox.prototype.expand = function() {
+
+    this._parentElem.classList.add( 'open' );
+
+};
+
+/**
+ * @method
+ * @public
+ * @returns {void}
+ */
+AccordionBox.prototype.shrink = function() {
+
+    this._parentElem.classList.remove( 'open' );
 
 };
 
